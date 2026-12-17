@@ -1,6 +1,16 @@
 // Surge 6 DMIT-LAX VPS 监控面板
 // 数据来自 LAX 机器上的 vps-panel agent (216.234.142.93:25775)，不经过 Komari
-const ARG = (typeof $argument !== "undefined" && $argument) ? $argument : {};
+const ARG = {};
+if (typeof $argument !== "undefined" && $argument) {
+  if (typeof $argument === "string") {
+    $argument.split("&").forEach((kv) => {
+      const i = kv.indexOf("=");
+      if (i > 0) ARG[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1));
+    });
+  } else {
+    Object.assign(ARG, $argument);
+  }
+}
 const URL = `http://216.234.142.93:25775/status?token=${ARG.TOKEN || ""}`;
 const LIMIT_GB = parseFloat(ARG.TRAFFIC_LIMIT_GB || "0");
 
